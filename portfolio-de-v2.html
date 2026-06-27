@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Ranem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0D0B14;
+  --bg2:       #110F1C;
+  --card:      #1A1730;
+  --card2:     #221E38;
+  --border:    #2D2640;
+  --violet:    #7C3AED;
+  --violet-l:  #A78BFA;
+  --violet-ll: #C4B5FD;
+  --gray:      #9CA3AF;
+  --gray-d:    #6B7280;
+  --text:      #F3F4F6;
+  --radius:    14px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── PARTICLES CANVAS ── */
+#particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem 2.5rem;
+  backdrop-filter: blur(20px);
+  background: rgba(13,11,20,.8);
+  border-bottom: 1px solid rgba(124,58,237,.2);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 1.15rem;
+  background: linear-gradient(135deg, var(--violet-l), var(--violet));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: -.02em;
+}
+nav ul { list-style: none; display: flex; gap: 2rem; }
+nav a {
+  color: var(--gray); text-decoration: none;
+  font-size: .88rem; font-weight: 500; transition: color .2s;
+}
+nav a:hover { color: var(--violet-ll); }
+
+/* ── HERO ── */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: 3rem;
+  padding: 8rem 2.5rem 4rem;
+  max-width: 1000px; margin: 0 auto;
+}
+.hero-content {}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-size: .75rem; font-weight: 600; letter-spacing: .18em;
+  color: var(--violet-l); text-transform: uppercase; margin-bottom: 1.4rem;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 24px; height: 2px; background: var(--violet-l); border-radius: 2px;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 800; line-height: 1.08;
+  letter-spacing: -.04em; margin-bottom: 1.6rem;
+}
+.hero h1 .highlight {
+  background: linear-gradient(135deg, var(--violet-l) 0%, var(--violet) 60%, #C026D3 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-desc {
+  color: var(--gray); font-size: 1rem; line-height: 1.85;
+  margin-bottom: 2.4rem; max-width: 420px;
+}
+.hero-desc strong { color: var(--text); font-weight: 500; }
+.btn-group { display: flex; gap: .9rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.5rem; border-radius: 10px;
+  font-size: .88rem; font-weight: 600;
+  text-decoration: none; transition: all .22s;
+  cursor: pointer; border: none; font-family: 'Inter', sans-serif;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--violet), #9333EA);
+  color: #fff; box-shadow: 0 4px 20px rgba(124,58,237,.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(124,58,237,.5); }
+.btn-ghost {
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--violet); color: var(--violet-l); }
+
+/* ── HERO VISUAL (Orbital SVG) ── */
+.hero-visual {
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.orbital-wrap {
+  width: 360px; height: 360px; position: relative;
+}
+.orbital-wrap svg { width: 100%; height: 100%; overflow: visible; }
+
+/* ── SECTION BASE ── */
+.section-wrap { position: relative; z-index: 1; padding: 5rem 2.5rem; max-width: 1000px; margin: 0 auto; }
+.section-eyebrow {
+  font-size: .72rem; font-weight: 700; letter-spacing: .22em;
+  color: var(--violet-l); text-transform: uppercase; margin-bottom: .6rem;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 800; letter-spacing: -.03em; margin-bottom: .6rem;
+}
+.section-sub { color: var(--gray); font-size: .95rem; margin-bottom: 3rem; }
+
+/* ── DIVIDER ── */
+.divider {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 0;
+}
+
+/* ── ABOUT ── */
+.about-grid { display: grid; grid-template-columns: auto 1fr; gap: 4rem; align-items: start; }
+.avatar-col { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+
+/* Geometric avatar */
+.geo-avatar {
+  width: 200px; height: 200px; position: relative;
+}
+.geo-avatar svg { width: 100%; height: 100%; }
+
+.about-right {}
+.about-bio p { color: var(--gray); margin-bottom: 1rem; line-height: 1.85; }
+.about-bio strong { color: var(--text); font-weight: 500; }
+.skills-heading {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: .85rem; letter-spacing: .08em; color: var(--gray-d);
+  text-transform: uppercase; margin: 1.8rem 0 .8rem;
+}
+.skills-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.skill-tag {
+  padding: .28rem .85rem; border-radius: 20px;
+  background: rgba(124,58,237,.12); border: 1px solid rgba(124,58,237,.25);
+  font-size: .78rem; color: var(--violet-l);
+  font-weight: 600; letter-spacing: .03em;
+  transition: all .2s;
+}
+.skill-tag:hover { background: rgba(124,58,237,.25); border-color: var(--violet); }
+
+.stat-row { display: flex; gap: 1.5rem; margin-top: 2rem; }
+.stat-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.2rem 1.5rem;
+  flex: 1; transition: border-color .2s;
+}
+.stat-item:hover { border-color: var(--violet); }
+.stat-number {
+  font-family: 'Syne', sans-serif; font-size: 2rem;
+  font-weight: 800; line-height: 1; margin-bottom: .2rem;
+  background: linear-gradient(135deg, var(--violet-ll), var(--violet));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat-label { color: var(--gray-d); font-size: .78rem; }
+
+/* ── PROJECTS ── */
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.project-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.8rem;
+  display: flex; flex-direction: column;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+  position: relative; overflow: hidden;
+}
+.project-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--violet), transparent);
+  opacity: 0; transition: opacity .3s;
+}
+.project-card:hover { transform: translateY(-6px); border-color: rgba(124,58,237,.5); box-shadow: 0 12px 40px rgba(124,58,237,.15); }
+.project-card:hover::after { opacity: 1; }
+
+/* Project illustration */
+.project-illustration {
+  width: 100%; height: 100px; margin-bottom: 1.2rem;
+  border-radius: 8px; overflow: hidden;
+  background: var(--card2);
+}
+.project-illustration svg { width: 100%; height: 100%; }
+
+.project-title {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 1.05rem; margin-bottom: .5rem;
+}
+.project-desc { color: var(--gray); font-size: .84rem; line-height: 1.7; flex: 1; margin-bottom: 1.1rem; }
+.project-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1.1rem; }
+.project-tag {
+  font-size: .7rem; font-weight: 700;
+  padding: .18rem .6rem; border-radius: 4px;
+  background: rgba(167,139,250,.1); color: var(--violet-ll);
+  letter-spacing: .04em;
+}
+.project-link {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .8rem; font-weight: 600; color: var(--violet-l);
+  text-decoration: none; margin-top: auto;
+  transition: gap .2s;
+}
+.project-link:hover { gap: .7rem; }
+
+/* ── GITHUB CTA ── */
+.github-cta {
+  position: relative; z-index: 1;
+  margin: 0 2.5rem 5rem; max-width: 956px;
+  margin-left: auto; margin-right: auto;
+  background: var(--card);
+  border: 1px solid rgba(124,58,237,.3);
+  border-radius: 20px; padding: 3.5rem;
+  text-align: center; overflow: hidden;
+}
+.github-cta::before {
+  content: '';
+  position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+  width: 400px; height: 200px;
+  background: radial-gradient(ellipse, rgba(124,58,237,.2), transparent 70%);
+  pointer-events: none;
+}
+.github-cta-icon {
+  width: 64px; height: 64px; margin: 0 auto 1.2rem;
+  background: rgba(124,58,237,.15); border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  border: 1px solid rgba(124,58,237,.3);
+}
+.github-cta h2 {
+  font-family: 'Syne', sans-serif; font-size: 2rem;
+  font-weight: 800; letter-spacing: -.03em; margin-bottom: .7rem;
+}
+.github-cta p { color: var(--gray); max-width: 440px; margin: 0 auto 2rem; font-size: .95rem; }
+.github-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid var(--border);
+  padding: 2rem 2.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1000px; margin: 0 auto;
+  color: var(--gray-d); font-size: .83rem;
+}
+footer a { color: var(--violet-l); text-decoration: none; transition: color .2s; }
+footer a:hover { color: var(--violet-ll); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .avatar-col { flex-direction: row; align-items: center; }
+  .geo-avatar { width: 120px; height: 120px; }
+  .projects-grid { grid-template-columns: 1fr; }
+  nav ul { display: none; }
+  .section-wrap, .hero { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .github-cta { margin: 0 1.5rem 3rem; padding: 2rem; }
+  footer { flex-direction: column; gap: .5rem; text-align: center; }
+  .stat-row { flex-direction: column; }
+}
+@media (min-width: 801px) and (max-width: 1050px) {
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RANEM</div>
+  <ul>
+    <li><a href="#about">Über mich</a></li>
+    <li><a href="#projects">Projekte</a></li>
+    <li><a href="https://github.com/ranem99">GitHub</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Softwareentwickler &amp; Full-Stack Developer</p>
+    <h1>
+      Code trifft<br>
+      <span class="highlight">Kreativität.</span>
+    </h1>
+    <p class="hero-desc">
+      Ich baue <strong>schnelle, moderne Webanwendungen</strong> — vom Backend bis zur UI.
+      Jedes Projekt ist eine Chance, etwas Bleibendes zu schaffen.
+    </p>
+    <div class="btn-group">
+      <a href="#projects" class="btn btn-primary">Meine Projekte ↓</a>
+      <a href="https://github.com/ranem99" class="btn btn-ghost" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+
+  <!-- Orbital hero visual -->
+  <div class="hero-visual">
+    <div class="orbital-wrap">
+      <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#A78BFA" stop-opacity=".9"/>
+            <stop offset="60%" stop-color="#7C3AED" stop-opacity=".7"/>
+            <stop offset="100%" stop-color="#4C1D95" stop-opacity=".3"/>
+          </radialGradient>
+          <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#7C3AED" stop-opacity=".4"/>
+            <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="blur1"><feGaussianBlur stdDeviation="8"/></filter>
+          <filter id="blur2"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+
+        <!-- Outer glow -->
+        <circle cx="180" cy="180" r="160" fill="url(#glowGrad)" filter="url(#blur1)"/>
+
+        <!-- Orbit rings -->
+        <ellipse cx="180" cy="180" rx="140" ry="40" fill="none" stroke="#7C3AED" stroke-width="1" stroke-opacity=".3"
+          transform="rotate(-20 180 180)">
+          <animateTransform attributeName="transform" type="rotate" from="-20 180 180" to="340 180 180" dur="12s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="180" cy="180" rx="110" ry="35" fill="none" stroke="#A78BFA" stroke-width="1" stroke-opacity=".4"
+          transform="rotate(60 180 180)">
+          <animateTransform attributeName="transform" type="rotate" from="60 180 180" to="420 180 180" dur="8s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="180" cy="180" rx="75" ry="25" fill="none" stroke="#C4B5FD" stroke-width="1" stroke-opacity=".5"
+          transform="rotate(30 180 180)">
+          <animateTransform attributeName="transform" type="rotate" from="30 180 180" to="-330 180 180" dur="6s" repeatCount="indefinite"/>
+        </ellipse>
+
+        <!-- Orbiting dots on ring 1 -->
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="-20 180 180" to="340 180 180" dur="12s" repeatCount="indefinite"/>
+          <ellipse cx="180" cy="180" rx="140" ry="40" fill="none" stroke="none"/>
+          <!-- dot at end of rx -->
+          <circle cx="320" cy="180" r="7" fill="#A78BFA" filter="url(#blur2)" opacity=".9"/>
+          <circle cx="320" cy="180" r="4" fill="#E9D5FF"/>
+        </g>
+
+        <!-- Orbiting dot ring 2 -->
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="60 180 180" to="420 180 180" dur="8s" repeatCount="indefinite"/>
+          <circle cx="290" cy="180" r="5" fill="#7C3AED" filter="url(#blur2)" opacity=".9"/>
+          <circle cx="290" cy="180" r="3" fill="#C4B5FD"/>
+        </g>
+
+        <!-- Orbiting dot ring 3 -->
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="30 180 180" to="-330 180 180" dur="6s" repeatCount="indefinite"/>
+          <circle cx="255" cy="180" r="4" fill="#C026D3" opacity=".8"/>
+          <circle cx="255" cy="180" r="2" fill="#F0ABFC"/>
+        </g>
+
+        <!-- Core sphere -->
+        <circle cx="180" cy="180" r="52" fill="url(#coreGrad)" filter="url(#blur2)"/>
+        <circle cx="180" cy="180" r="44" fill="url(#coreGrad)"/>
+        <!-- Shine -->
+        <ellipse cx="165" cy="162" rx="16" ry="10" fill="white" fill-opacity=".15" transform="rotate(-30 165 162)"/>
+
+        <!-- Code symbols inside core -->
+        <text x="180" y="175" text-anchor="middle" font-family="monospace" font-size="13" fill="white" fill-opacity=".9" font-weight="bold">&lt;/&gt;</text>
+        <text x="180" y="195" text-anchor="middle" font-family="monospace" font-size="9" fill="#C4B5FD" fill-opacity=".7">dev</text>
+
+        <!-- Floating mini shapes -->
+        <rect x="40" y="60" width="18" height="18" rx="4" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-opacity=".5" transform="rotate(15 49 69)">
+          <animateTransform attributeName="transform" type="rotate" from="15 49 69" to="375 49 69" dur="20s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="295" y="270" width="14" height="14" rx="3" fill="none" stroke="#A78BFA" stroke-width="1.5" stroke-opacity=".4" transform="rotate(-10 302 277)">
+          <animateTransform attributeName="transform" type="rotate" from="-10 302 277" to="-370 302 277" dur="15s" repeatCount="indefinite"/>
+        </rect>
+        <polygon points="60,270 72,248 84,270" fill="none" stroke="#C4B5FD" stroke-width="1.5" stroke-opacity=".4">
+          <animateTransform attributeName="transform" type="rotate" from="0 72 263" to="360 72 263" dur="18s" repeatCount="indefinite"/>
+        </polygon>
+        <circle cx="310" cy="80" r="8" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-opacity=".4">
+          <animate attributeName="r" values="8;11;8" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Dots scatter -->
+        <circle cx="55" cy="160" r="2.5" fill="#A78BFA" fill-opacity=".5">
+          <animate attributeName="cy" values="160;150;160" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="318" cy="150" r="2" fill="#C4B5FD" fill-opacity=".4">
+          <animate attributeName="cy" values="150;160;150" dur="5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="120" cy="50" r="2" fill="#A78BFA" fill-opacity=".3">
+          <animate attributeName="cy" values="50;42;50" dur="3.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="240" cy="310" r="2.5" fill="#7C3AED" fill-opacity=".4">
+          <animate attributeName="cy" values="310;302;310" dur="4.5s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<div class="section-wrap" id="about">
+  <p class="section-eyebrow">Über mich</p>
+  <h2 class="section-title">Wer ich bin</h2>
+  <p class="section-sub">Leidenschaftlicher Entwickler — von der Idee bis zum fertigen Produkt.</p>
+
+  <div class="about-grid">
+    <div class="avatar-col">
+      <!-- Geometric avatar illustration -->
+      <div class="geo-avatar">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="avatarBg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#2D2640"/>
+              <stop offset="100%" stop-color="#1A1730"/>
+            </radialGradient>
+            <linearGradient id="avatarAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#A78BFA"/>
+              <stop offset="100%" stop-color="#7C3AED"/>
+            </linearGradient>
+            <clipPath id="hexClip">
+              <polygon points="100,10 185,55 185,145 100,190 15,145 15,55"/>
+            </clipPath>
+          </defs>
+          <!-- Hex background -->
+          <polygon points="100,10 185,55 185,145 100,190 15,145 15,55" fill="url(#avatarBg)" stroke="url(#avatarAccent)" stroke-width="2"/>
+          <!-- Face -->
+          <ellipse cx="100" cy="85" rx="32" ry="34" fill="#2D2640" stroke="#A78BFA" stroke-width="1.5"/>
+          <!-- Eyes -->
+          <circle cx="88" cy="78" r="5" fill="url(#avatarAccent)"/>
+          <circle cx="112" cy="78" r="5" fill="url(#avatarAccent)"/>
+          <circle cx="90" cy="77" r="2" fill="white" fill-opacity=".6"/>
+          <circle cx="114" cy="77" r="2" fill="white" fill-opacity=".6"/>
+          <!-- Mouth -->
+          <path d="M89 95 Q100 104 111 95" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"/>
+          <!-- Body -->
+          <path d="M68 190 Q68 138 100 132 Q132 138 132 190" fill="#1E1A35" stroke="url(#avatarAccent)" stroke-width="1.5"/>
+          <!-- Collar / shirt detail -->
+          <path d="M88 132 L100 145 L112 132" fill="none" stroke="#7C3AED" stroke-width="2"/>
+          <!-- Code badge on shirt -->
+          <rect x="90" y="150" width="20" height="14" rx="3" fill="#7C3AED" fill-opacity=".5"/>
+          <text x="100" y="161" text-anchor="middle" font-family="monospace" font-size="7" fill="#E9D5FF">&lt;/&gt;</text>
+          <!-- Ear rings / decorative -->
+          <circle cx="68" cy="85" r="4" fill="none" stroke="#A78BFA" stroke-width="1.5"/>
+          <circle cx="132" cy="85" r="4" fill="none" stroke="#A78BFA" stroke-width="1.5"/>
+          <!-- Hair -->
+          <path d="M68 70 Q70 38 100 35 Q130 38 132 70 Q125 52 100 50 Q75 52 68 70Z" fill="#1A1730" stroke="#7C3AED" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="stat-row" style="flex-direction:column; gap:.8rem; width:100%;">
+        <div class="stat-item" style="text-align:center">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Jahre Erfahrung</div>
+        </div>
+        <div class="stat-item" style="text-align:center">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Projekte</div>
+        </div>
+        <div class="stat-item" style="text-align:center">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Kaffee ☕</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right">
+      <div class="about-bio">
+        <p>
+          Ich bin ein leidenschaftlicher <strong>Full-Stack Entwickler</strong>, der aus Berlin die digitale Welt gestaltet.
+          Ich baue Dinge, die nicht nur funktionieren — sondern die <strong>Menschen wirklich nutzen</strong>.
+        </p>
+        <p>
+          Von der ersten Zeile Code bis zum fertigen Deployment begleite ich Projekte durch alle Phasen.
+          Mein Ziel: <strong>saubere Architektur</strong>, schnelle Performance und ein Produkt, auf das man stolz ist.
+        </p>
+        <p style="color:var(--gray-d); font-size:.88rem;">← Ersetze diesen Text mit deiner Geschichte</p>
+      </div>
+      <p class="skills-heading">Tech-Stack</p>
+      <div class="skills-list">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">GraphQL</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<div class="section-wrap" id="projects">
+  <p class="section-eyebrow">Projekte</p>
+  <h2 class="section-title">Was ich gebaut habe</h2>
+  <p class="section-sub">Ausgewählte Arbeiten — von der Idee zum fertigen Produkt.</p>
+
+  <div class="projects-grid">
+
+    <!-- Project 1: Online Shop -->
+    <div class="project-card">
+      <div class="project-illustration">
+        <svg viewBox="0 0 260 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="100" fill="#1A1730"/>
+          <!-- Grid lines -->
+          <line x1="0" y1="25" x2="260" y2="25" stroke="#2D2640" stroke-width="1"/>
+          <line x1="0" y1="50" x2="260" y2="50" stroke="#2D2640" stroke-width="1"/>
+          <line x1="0" y1="75" x2="260" y2="75" stroke="#2D2640" stroke-width="1"/>
+          <!-- Product cards -->
+          <rect x="15" y="10" width="55" height="70" rx="6" fill="#2D2640" stroke="#7C3AED" stroke-width="1" stroke-opacity=".4"/>
+          <rect x="20" y="16" width="45" height="35" rx="3" fill="#3D3560" opacity=".6"/>
+          <circle cx="42" cy="33" r="12" fill="#7C3AED" fill-opacity=".4"/>
+          <rect x="20" y="56" width="30" height="5" rx="2" fill="#A78BFA" fill-opacity=".6"/>
+          <rect x="20" y="65" width="20" height="5" rx="2" fill="#6B7280" fill-opacity=".5"/>
+
+          <rect x="80" y="10" width="55" height="70" rx="6" fill="#2D2640" stroke="#7C3AED" stroke-width="1.5" stroke-opacity=".7"/>
+          <rect x="85" y="16" width="45" height="35" rx="3" fill="#3D3560" opacity=".8"/>
+          <rect x="93" y="24" width="29" height="20" rx="3" fill="#7C3AED" fill-opacity=".5"/>
+          <rect x="85" y="56" width="30" height="5" rx="2" fill="#A78BFA" fill-opacity=".8"/>
+          <rect x="85" y="65" width="20" height="5" rx="2" fill="#6B7280" fill-opacity=".5"/>
+
+          <rect x="145" y="10" width="55" height="70" rx="6" fill="#2D2640" stroke="#7C3AED" stroke-width="1" stroke-opacity=".4"/>
+          <rect x="150" y="16" width="45" height="35" rx="3" fill="#3D3560" opacity=".6"/>
+          <polygon points="172,20 184,38 160,38" fill="#A78BFA" fill-opacity=".4"/>
+          <rect x="150" y="56" width="30" height="5" rx="2" fill="#A78BFA" fill-opacity=".6"/>
+          <rect x="150" y="65" width="20" height="5" rx="2" fill="#6B7280" fill-opacity=".5"/>
+
+          <!-- Cart icon -->
+          <circle cx="230" cy="30" r="18" fill="#7C3AED" fill-opacity=".2" stroke="#7C3AED" stroke-width="1"/>
+          <text x="230" y="36" text-anchor="middle" font-size="16">🛒</text>
+          <circle cx="242" cy="18" r="7" fill="#C026D3"/>
+          <text x="242" y="22" text-anchor="middle" font-family="monospace" font-size="8" fill="white" font-weight="bold">3</text>
+        </svg>
+      </div>
+      <div class="project-title">Online-Shop</div>
+      <p class="project-desc">Vollständige E-Commerce-App mit Warenkorb, Bestellverwaltung und integrierter Zahlung.</p>
+      <div class="project-tags">
+        <span class="project-tag">React</span>
+        <span class="project-tag">Node.js</span>
+        <span class="project-tag">MongoDB</span>
+      </div>
+      <a href="https://github.com/username/project1" class="project-link" target="_blank">GitHub →</a>
+    </div>
+
+    <!-- Project 2: Dashboard -->
+    <div class="project-card">
+      <div class="project-illustration">
+        <svg viewBox="0 0 260 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="100" fill="#1A1730"/>
+          <!-- Chart bars -->
+          <rect x="20" y="60" width="18" height="30" rx="3" fill="#7C3AED" fill-opacity=".5"/>
+          <rect x="45" y="40" width="18" height="50" rx="3" fill="#7C3AED" fill-opacity=".7"/>
+          <rect x="70" y="30" width="18" height="60" rx="3" fill="#7C3AED" fill-opacity=".9"/>
+          <rect x="95" y="50" width="18" height="40" rx="3" fill="#A78BFA" fill-opacity=".6"/>
+          <rect x="120" y="20" width="18" height="70" rx="3" fill="#A78BFA" fill-opacity=".9"/>
+          <!-- Line chart -->
+          <polyline points="20,78 45,62 70,48 95,55 120,35 145,42 170,28" fill="none" stroke="#C4B5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="170" cy="28" r="4" fill="#A78BFA"/>
+          <!-- Stats top right -->
+          <rect x="185" y="10" width="65" height="28" rx="6" fill="#2D2640" stroke="#7C3AED" stroke-width="1" stroke-opacity=".4"/>
+          <text x="217" y="21" text-anchor="middle" font-family="monospace" font-size="8" fill="#A78BFA">+24.5%</text>
+          <text x="217" y="32" text-anchor="middle" font-family="monospace" font-size="7" fill="#6B7280">Wachstum</text>
+          <rect x="185" y="45" width="65" height="28" rx="6" fill="#2D2640" stroke="#7C3AED" stroke-width="1" stroke-opacity=".4"/>
+          <text x="217" y="56" text-anchor="middle" font-family="monospace" font-size="8" fill="#C4B5FD">€ 12.4k</text>
+          <text x="217" y="67" text-anchor="middle" font-family="monospace" font-size="7" fill="#6B7280">Umsatz</text>
+          <!-- Grid -->
+          <line x1="15" y1="90" x2="175" y2="90" stroke="#2D2640" stroke-width="1"/>
+          <line x1="15" y1="10" x2="15" y2="90" stroke="#2D2640" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="project-title">Analyse-Dashboard</div>
+      <p class="project-desc">Steuerungspanel mit interaktiven Diagrammen, Echtzeit-Daten und PDF-Export.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">Chart.js</span>
+      </div>
+      <a href="https://github.com/username/project2" class="project-link" target="_blank">GitHub →</a>
+    </div>
+
+    <!-- Project 3: Chat -->
+    <div class="project-card">
+      <div class="project-illustration">
+        <svg viewBox="0 0 260 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="100" fill="#1A1730"/>
+          <!-- Chat bubbles -->
+          <rect x="15" y="12" width="130" height="28" rx="12" rx="12" fill="#2D2640" stroke="#7C3AED" stroke-width="1" stroke-opacity=".5"/>
+          <text x="80" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#A78BFA">Hallo! Wie kann ich helfen?</text>
+          <text x="80" y="33" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#6B7280">10:32 ✓✓</text>
+          <polygon points="27,40 15,48 35,40" fill="#2D2640"/>
+
+          <rect x="115" y="45" width="130" height="28" rx="12" fill="#7C3AED" fill-opacity=".3" stroke="#7C3AED" stroke-width="1" stroke-opacity=".6"/>
+          <text x="180" y="55" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#C4B5FD">Ich brauche eine neue App!</text>
+          <text x="180" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#A78BFA">10:33 ✓✓</text>
+          <polygon points="233,73 245,73 245,65" fill="#7C3AED" fill-opacity=".3"/>
+
+          <rect x="15" y="72" width="100" height="22" rx="10" fill="#2D2640" stroke="#A78BFA" stroke-width="1" stroke-opacity=".4"/>
+          <text x="65" y="82" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#A78BFA">Gerne! Lass uns starten ✨</text>
+          <text x="65" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="6" fill="#6B7280">10:33</text>
+
+          <!-- Live indicator -->
+          <circle cx="245" cy="15" r="6" fill="#22C55E"/>
+          <circle cx="245" cy="15" r="6" fill="#22C55E" opacity=".4">
+            <animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".4;0;.4" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <text x="245" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#6B7280">Live</text>
+        </svg>
+      </div>
+      <div class="project-title">Chat-Anwendung</div>
+      <p class="project-desc">Echtzeit-Chat mit Räumen und Benachrichtigungen über WebSockets.</p>
+      <div class="project-tags">
+        <span class="project-tag">Socket.io</span>
+        <span class="project-tag">Express</span>
+        <span class="project-tag">Redis</span>
+      </div>
+      <a href="https://github.com/username/project3" class="project-link" target="_blank">GitHub →</a>
+    </div>
+
+    <!-- Project 4: AI Bot -->
+    <div class="project-card">
+      <div class="project-illustration">
+        <svg viewBox="0 0 260 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7C3AED"/>
+              <stop offset="100%" stop-color="#C026D3"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="100" fill="#1A1730"/>
+          <!-- Neural network nodes -->
+          <!-- Input layer -->
+          <circle cx="35" cy="25" r="8" fill="#2D2640" stroke="#7C3AED" stroke-width="1.5"/>
+          <circle cx="35" cy="50" r="8" fill="#2D2640" stroke="#7C3AED" stroke-width="1.5"/>
+          <circle cx="35" cy="75" r="8" fill="#2D2640" stroke="#7C3AED" stroke-width="1.5"/>
+          <!-- Hidden layer 1 -->
+          <circle cx="90" cy="18" r="9" fill="url(#aiGrad)" fill-opacity=".5" stroke="#A78BFA" stroke-width="1.5"/>
+          <circle cx="90" cy="40" r="9" fill="url(#aiGrad)" fill-opacity=".7" stroke="#A78BFA" stroke-width="1.5"/>
+          <circle cx="90" cy="62" r="9" fill="url(#aiGrad)" fill-opacity=".5" stroke="#A78BFA" stroke-width="1.5"/>
+          <circle cx="90" cy="84" r="9" fill="url(#aiGrad)" fill-opacity=".3" stroke="#A78BFA" stroke-width="1.5"/>
+          <!-- Hidden layer 2 -->
+          <circle cx="148" cy="28" r="10" fill="url(#aiGrad)" fill-opacity=".8" stroke="#C4B5FD" stroke-width="2"/>
+          <circle cx="148" cy="55" r="10" fill="url(#aiGrad)" fill-opacity=".6" stroke="#C4B5FD" stroke-width="2"/>
+          <circle cx="148" cy="80" r="10" fill="url(#aiGrad)" fill-opacity=".4" stroke="#C4B5FD" stroke-width="2"/>
+          <!-- Output -->
+          <circle cx="210" cy="50" r="12" fill="url(#aiGrad)" stroke="#E9D5FF" stroke-width="2"/>
+          <text x="210" y="55" text-anchor="middle" font-size="12">🤖</text>
+          <!-- Connections (selected) -->
+          <line x1="43" y1="25" x2="81" y2="22" stroke="#7C3AED" stroke-width="1" stroke-opacity=".3"/>
+          <line x1="43" y1="25" x2="81" y2="42" stroke="#7C3AED" stroke-width="1" stroke-opacity=".4"/>
+          <line x1="43" y1="50" x2="81" y2="40" stroke="#7C3AED" stroke-width="1.5" stroke-opacity=".6"/>
+          <line x1="43" y1="50" x2="81" y2="62" stroke="#7C3AED" stroke-width="1" stroke-opacity=".4"/>
+          <line x1="43" y1="75" x2="81" y2="62" stroke="#7C3AED" stroke-width="1" stroke-opacity=".3"/>
+          <line x1="43" y1="75" x2="81" y2="82" stroke="#7C3AED" stroke-width="1.5" stroke-opacity=".5"/>
+          <line x1="99" y1="28" x2="138" y2="30" stroke="#A78BFA" stroke-width="1.5" stroke-opacity=".6"/>
+          <line x1="99" y1="50" x2="138" y2="58" stroke="#A78BFA" stroke-width="1" stroke-opacity=".4"/>
+          <line x1="99" y1="65" x2="138" y2="52" stroke="#A78BFA" stroke-width="1" stroke-opacity=".3"/>
+          <line x1="158" y1="28" x2="198" y2="48" stroke="#C4B5FD" stroke-width="2" stroke-opacity=".7"/>
+          <line x1="158" y1="55" x2="198" y2="52" stroke="#C4B5FD" stroke-width="1.5" stroke-opacity=".5"/>
+          <!-- Label -->
+          <rect x="220" y="10" width="35" height="15" rx="4" fill="#7C3AED" fill-opacity=".2"/>
+          <text x="237" y="21" text-anchor="middle" font-family="monospace" font-size="7" fill="#A78BFA">RAG</text>
+        </svg>
+      </div>
+      <div class="project-title">KI-Chatbot</div>
+      <p class="project-desc">Intelligenter Bot auf eigenen Daten mit RAG-Pipeline und Langzeit-Gedächtnis.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">LangChain</span>
+        <span class="project-tag">OpenAI</span>
+      </div>
+      <a href="https://github.com/username/project4" class="project-link" target="_blank">GitHub →</a>
+    </div>
+
+    <!-- Project 5: Mobile -->
+    <div class="project-card">
+      <div class="project-illustration">
+        <svg viewBox="0 0 260 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="100" fill="#1A1730"/>
+          <!-- Phone frame -->
+          <rect x="85" y="5" width="90" height="90" rx="14" fill="#2D2640" stroke="#7C3AED" stroke-width="1.5" stroke-opacity=".7"/>
+          <rect x="90" y="18" width="80" height="65" rx="4" fill="#1A1730"/>
+          <!-- Notch -->
+          <rect x="108" y="5" width="44" height="12" rx="0 0 8 8" fill="#2D2640"/>
+          <rect x="118" y="8" width="24" height="6" rx="3" fill="#1A1730"/>
+          <!-- Screen content -->
+          <rect x="93" y="22" width="74" height="12" rx="3" fill="#7C3AED" fill-opacity=".6"/>
+          <text x="130" y="32" text-anchor="middle" font-family="monospace" font-size="7" fill="white">Inventar</text>
+          <!-- List items -->
+          <rect x="93" y="38" width="74" height="9" rx="2" fill="#2D2640"/>
+          <rect x="95" y="40" width="5" height="5" rx="1" fill="#A78BFA"/>
+          <rect x="103" y="41" width="30" height="3" rx="1" fill="#6B7280"/>
+          <text x="162" y="46" font-family="monospace" font-size="7" fill="#22C55E">47</text>
+
+          <rect x="93" y="50" width="74" height="9" rx="2" fill="#2D2640"/>
+          <rect x="95" y="52" width="5" height="5" rx="1" fill="#7C3AED"/>
+          <rect x="103" y="53" width="40" height="3" rx="1" fill="#6B7280"/>
+          <text x="162" y="58" font-family="monospace" font-size="7" fill="#F59E0B">12</text>
+
+          <rect x="93" y="62" width="74" height="9" rx="2" fill="#2D2640"/>
+          <rect x="95" y="64" width="5" height="5" rx="1" fill="#C026D3"/>
+          <rect x="103" y="65" width="25" height="3" rx="1" fill="#6B7280"/>
+          <text x="162" y="70" font-family="monospace" font-size="7" fill="#EF4444">3</text>
+
+          <!-- Barcode scanner -->
+          <rect x="100" y="74" width="60" height="8" rx="4" fill="#7C3AED" fill-opacity=".3" stroke="#7C3AED" stroke-width="1"/>
+          <text x="130" y="81" text-anchor="middle" font-family="monospace" font-size="6" fill="#A78BFA">▣ Scan</text>
+          <!-- Home indicator -->
+          <rect x="115" y="93" width="30" height="3" rx="2" fill="#6B7280" fill-opacity=".5"/>
+
+          <!-- Side decorations -->
+          <rect x="18" y="20" width="55" height="12" rx="4" fill="#2D2640" stroke="#7C3AED" stroke-width="1" stroke-opacity=".3"/>
+          <text x="45" y="29" text-anchor="middle" font-family="monospace" font-size="7" fill="#A78BFA" fill-opacity=".7">SQLite</text>
+          <rect x="187" y="55" width="55" height="12" rx="4" fill="#2D2640" stroke="#A78BFA" stroke-width="1" stroke-opacity=".3"/>
+          <text x="214" y="64" text-anchor="middle" font-family="monospace" font-size="7" fill="#C4B5FD" fill-opacity=".7">Offline</text>
+        </svg>
+      </div>
+      <div class="project-title">Mobile App</div>
+      <p class="project-desc">Lagerverwaltungs-App mit Barcode-Scanner und Offline-Modus.</p>
+      <div class="project-tags">
+        <span class="project-tag">React Native</span>
+        <span class="project-tag">SQLite</span>
+      </div>
+      <a href="https://github.com/username/project5" class="project-link" target="_blank">GitHub →</a>
+    </div>
+
+    <!-- Coming soon -->
+    <div class="project-card" style="border-style: dashed; align-items:center; justify-content:center; text-align:center; min-height:240px;">
+      <div class="project-illustration" style="background:transparent;">
+        <svg viewBox="0 0 260 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="100" fill="transparent"/>
+          <circle cx="130" cy="50" r="30" fill="none" stroke="#2D2640" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="130" y="46" text-anchor="middle" font-size="20">⚙️</text>
+          <text x="130" y="65" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6B7280">In Arbeit…</text>
+        </svg>
+      </div>
+      <div style="color:var(--gray-d); font-size:.85rem; margin-top:.5rem;">Nächstes Projekt<br>demnächst</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- GITHUB CTA -->
+<div style="position:relative; z-index:1; padding: 4rem 2.5rem;">
+  <div class="github-cta" id="github">
+    <div class="github-cta-icon">🐙</div>
+    <h2>Gesamter Code auf GitHub</h2>
+    <p>Open-Source-Code, Experimente und Nebenprojekte — alles öffentlich zugänglich.</p>
+    <div class="github-links">
+      <a href="https://github.com/username" class="btn btn-primary" target="_blank">Profil besuchen ↗</a>
+      <a href="https://github.com/username?tab=repositories" class="btn btn-ghost" target="_blank">Alle Repos ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Dein Name · Made with ☕ in Berlin</span>
+  <a href="mailto:deine@email.de">Kontakt →</a>
+</footer>
+
+<script>
+// Particle system
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [], mouse = { x: -999, y: -999 };
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.r = Math.random() * 1.5 + .4;
+    this.vx = (Math.random() - .5) * .3;
+    this.vy = (Math.random() - .5) * .3;
+    this.alpha = Math.random() * .5 + .1;
+    this.color = Math.random() > .5 ? '167,139,250' : '124,58,237';
+  }
+  update() {
+    // Gentle mouse repulsion
+    const dx = this.x - mouse.x, dy = this.y - mouse.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist < 120) {
+      const force = (120 - dist) / 120 * .6;
+      this.vx += (dx / dist) * force;
+      this.vy += (dy / dist) * force;
+    }
+    // Dampen
+    this.vx *= .98; this.vy *= .98;
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color},${this.alpha})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+// Draw connections between close particles
+function drawConnections() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 90) {
+        const alpha = (1 - dist / 90) * .15;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(124,58,237,${alpha})`;
+        ctx.lineWidth = .5;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+  drawConnections();
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
